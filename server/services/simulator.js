@@ -9,11 +9,30 @@ const MAX_WICKETS = 10;
 export async function simulateBall(io) {
   try {
     const match = await Match.findOne({
-      isDemo: true,
-      status: "live"
-    });
+  isDemo: true
+});
 
-    if (!match) return;
+if (!match) return;
+
+// Restart completed demo match
+if (match.status === "completed") {
+  match.teamA.score = 0;
+  match.teamA.wickets = 0;
+  match.teamA.overs = 0;
+
+  match.teamB.score = 0;
+  match.teamB.wickets = 0;
+  match.teamB.overs = 0;
+
+  match.currentInnings = 1;
+  match.status = "live";
+
+  await Ball.deleteMany({ match: match._id });
+  await match.save();
+
+  console.log("Demo match restarted successfully!");
+  return;
+}
 
     // RESET OLD INVALID DEMO MATCH
     if (match.teamA.overs > MAX_OVERS) {
