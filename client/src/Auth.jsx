@@ -2,7 +2,7 @@
 import { useState } from "react";
 import axios from "axios";
 
-const API = "http://localhost:5000";
+const API = "https://krikbuzz-live-api-93as.onrender.com";
 
 function Auth({ onLogin }) {
   const [mode, setMode] = useState("login");
