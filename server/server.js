@@ -50,30 +50,23 @@ io.on("connection", (socket) => {
 
 const PORT = process.env.PORT || 5000;
 
-async function startServer() {
-  try {
-    if (!process.env.MONGODB_URI) {
-      throw new Error("MONGODB_URI missing in .env file");
-    }
+server.listen(PORT, "0.0.0.0", async () => {
+  console.log(`Krikbuzz Live server running on port ${PORT}`);
 
+  try {
     await mongoose.connect(process.env.MONGODB_URI, {
-  dbName: "krikbuzz"
-});
+      dbName: "krikbuzz",
+      serverSelectionTimeoutMS: 10000
+    });
 
     console.log("MongoDB connected successfully!");
 
-   server.listen(PORT, () => {
-  console.log(`Krikbuzz Live server running on port ${PORT}`);
-
-  // Automatic ball simulator - every 3 seconds
-  setInterval(() => {
-    simulateBall(io);
-  }, 3000);
-});
+    // Automatic ball simulator - every 3 seconds
+    setInterval(() => {
+      simulateBall(io);
+    }, 3000);
 
   } catch (error) {
-    console.error("Server startup failed:", error.message);
+    console.error("MongoDB connection failed:", error.message);
   }
-}
-
-startServer();
+});
