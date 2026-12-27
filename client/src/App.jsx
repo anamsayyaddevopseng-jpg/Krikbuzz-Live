@@ -5,7 +5,7 @@ import { io } from "socket.io-client";
 import Auth from "./Auth";
 import "./App.css";
 
-const API = "http://localhost:5000";
+const API = "https://krikbuzz-live-api-93as.onrender.com";
 
 function App() {
   const [match, setMatch] = useState(null);
